@@ -1,0 +1,103 @@
+#!/bin/bash
+
+# Lista de dominios a bloquear
+DOMINIOS=(
+  # Redes sociales
+  "facebook.com"
+  "www.facebook.com"
+  "m.facebook.com"
+  "web.facebook.com"
+  "instagram.com"
+  "www.instagram.com"
+  "tiktok.com"
+  "www.tiktok.com"
+  "roblox.com"
+  "www.roblox.com"
+  "www.roblox.com/es"
+  "create.roblox.com/landing"
+  "Futbol-11.com"
+
+  # Sitios de juegos online
+  "friv.com"
+  "www.friv.com"
+  "poki.com"
+  "www.poki.com"
+  "kizi.com"
+  "www.kizi.com"
+  "crazygames.com"
+  "www.crazygames.com"
+  "y8.com"
+  "www.y8.com"
+  "minijuegos.com"
+  "www.minijuegos.com"
+
+  # Sitios de memes
+  "makeitmeme.com"
+  "www.makeitmeme.com"
+  "imgflip.com"
+  "www.imgflip.com"
+  "kapwing.com"
+  "www.kapwing.com"
+  "memegenerator.net"
+  "www.memegenerator.net"
+  "memedroid.com"
+  "www.memedroid.com"
+  "iloveimg.com"
+  "www.iloveimg.com"
+
+  # Plataformas de música
+  "spotify.com"
+  "www.spotify.com"
+  "open.spotify.com"
+  "soundcloud.com"
+  "www.soundcloud.com"
+  "deezer.com"
+  "www.deezer.com"
+  "music.apple.com"
+  "music.youtube.com"
+  "tidal.com"
+  "www.tidal.com"
+
+  # Páginas para adultos
+  "pornhub.com"
+  "www.pornhub.com"
+  "xvideos.com"
+  "www.xvideos.com"
+  "xhamster.com"
+  "www.xhamster.com"
+  "redtube.com"
+  "www.redtube.com"
+  "xnxx.com"
+  "www.xnxx.com"
+  "youporn.com"
+  "www.youporn.com"
+  "brazzers.com"
+  "www.brazzers.com"
+  "onlyfans.com"
+  "www.onlyfans.com"
+)
+
+# Ruta al archivo hosts
+HOSTS_FILE="/etc/hosts"
+
+# Función para añadir dominios
+bloquear_dominios() {
+  echo "🔒 Añadiendo sitios al archivo /etc/hosts..."
+
+  for dominio in "${DOMINIOS[@]}"; do
+    if ! grep -q "$dominio" "$HOSTS_FILE"; then
+      echo "127.0.0.1 $dominio" | sudo tee -a "$HOSTS_FILE" > /dev/null
+    else
+      echo "🔁 $dominio ya está bloqueado."
+    fi
+  done
+
+  echo "✅ Sitios añadidos. Limpiando caché DNS..."
+  sudo dscacheutil -flushcache
+  sudo killall -HUP mDNSResponder
+
+  echo "🚫 Bloqueo activado. Reinicia tu navegador si aún puedes acceder."
+}
+
+# Ejecutar
+bloquear_dominios
